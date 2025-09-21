@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solaria — Solar & EV Energy Solutions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================
+       THEME
+    ========================= */
+    :root{
+      --bg:#0a0f14;        /* deep navy */
+      --text:#e8edf2;
+      --muted:#a5b0bd;
+      --panel:rgba(255,255,255,.06);
+      --border:rgba(255,255,255,.12);
+      --brand:#ffd166;     /* sun */
+      --brand-2:#06d6a0;   /* green */
+      --brand-3:#118ab2;   /* sky */
+      --shadow-1:0 12px 36px rgba(0,0,0,.35);
+      --shadow-2:0 22px 66px rgba(0,0,0,.5);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{font-family:Manrope,Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+    /* =========================
+       BACKGROUND — rotating sun flare + glows
+    ========================= */
+    .bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+    .bg::before{content:"";position:absolute;inset:-20%;background:conic-gradient(from 0deg at 70% 30%,rgba(255,209,102,.35),rgba(17,138,178,.25),rgba(6,214,160,.3),rgba(255,209,102,.35));filter:blur(60px) saturate(1.1);animation:spin 60s linear infinite;opacity:.35}
+    .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 15% 20%,#ffd16622,transparent 60%),radial-gradient(1000px 520px at 85% 70%,#06d6a022,transparent 60%),radial-gradient(760px 420px at 95% 10%,#118ab222,transparent 60%)}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* =========================
+       LAYOUT
+    ========================= */
+    .container{width:min(1180px,92%);margin-inline:auto}
+    .section{padding:4rem 0}
+
+    /* NAV */
+    .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:var(--panel);border-bottom:1px solid var(--border);box-shadow:var(--shadow-1)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.2px}
+    .sun{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff, #ffd166 45%, #f59e0b 70%);box-shadow:0 0 0 4px rgba(255,209,102,.15),0 8px 24px rgba(255,209,102,.35)}
+    .nav-links{display:flex;gap:1rem;align-items:center}
+    .nav a{color:inherit;text-decoration:none;opacity:.95;border-bottom:2px solid transparent;padding-bottom:2px}
+    .nav a:hover{border-bottom-color:var(--brand)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.1rem;border-radius:999px;border:1px solid var(--border);font-weight:800;text-decoration:none;box-shadow:var(--shadow-1);transition:transform .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0a0f14;border:none}
+    .hamburger{display:none;background:transparent;border:0;color:var(--text);font-size:1.35rem}
+
+    /* HERO */
+    .hero{padding:5rem 0 3rem}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+    .eyebrow{color:var(--brand-3);text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:800}
+    .display{font-size:clamp(2.2rem,5.6vw,3.8rem);line-height:1.08;margin:.35rem 0 .6rem}
+    .lead{color:var(--muted);max-width:62ch}
+    .hero-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem;box-shadow:var(--shadow-2)}
+    .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+    .kpi{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:12px;padding:.8rem}
+    .kpi span{color:var(--muted);font-size:.82rem}
+    .kpi strong{display:block;font-size:1.2rem;margin-top:.1rem}
+    .orbit{height:160px;margin-top:1rem;border-radius:12px;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,209,102,.28),transparent)}
+    .ring{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 20%,rgba(255,255,255,.06) 21%);animation:drift 8s ease-in-out infinite}
+    @keyframes drift{50%{transform:translateX(-6%)}}
+
+    /* FEATURES */
+    .grid{display:grid;gap:1.1rem}
+    .three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem;box-shadow:var(--shadow-1);transition:transform .25s, box-shadow .25s}
+    .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-2)}
+    .card h3{margin:.2rem 0 .35rem;color:var(--brand)}
+    .muted{color:var(--muted)}
+
+    /* PROJECTS */
+    .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .tile{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,rgba(17,138,178,.25),rgba(6,214,160,.25));border:1px solid var(--border);min-height:200px}
+    .tile .info{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));transform:translateY(100%);transition:transform .25s}
+    .tile:hover .info{transform:translateY(0)}
+
+    /* PRICING */
+    .price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .price{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:1.2rem;box-shadow:var(--shadow-1)}
+    .price .tag{display:inline-block;background:rgba(255,209,102,.16);border:1px solid rgba(255,209,102,.4);color:#fce1a0;padding:.25rem .55rem;border-radius:999px;font-size:.8rem}
+    .price h3{margin:.5rem 0 .2rem}
+    .price .amount{font-size:1.8rem;font-weight:800}
+    .ticks{list-style:none;padding:0;margin:.8rem 0 0}
+    .ticks li{display:flex;gap:.5rem}
+    .ticks li::before{content:"✔";color:var(--brand-2)}
+
+    /* FAQ */
+    details{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:.8rem 1rem}
+    details+details{margin-top:.6rem}
+    summary{cursor:pointer;font-weight:700}
+    details[open]{box-shadow:var(--shadow-1)}
+
+    /* CONTACT */
+    .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem}
+    .field{position:relative}
+    input,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:.9rem 1rem;font:inherit}
+    textarea{min-height:120px;resize:vertical}
+    label.small{display:block;color:var(--muted);font-size:.86rem;margin:.35rem 0 .2rem}
+    .consent{display:flex;gap:.6rem;align-items:flex-start;margin-top:.5rem}
+    .consent input[type="checkbox"]{accent-color:var(--brand)}
+    .btn[disabled]{opacity:.55;cursor:not-allowed;pointer-events:none;filter:grayscale(.2)}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease, transform .7s ease}
+    .reveal.in{opacity:1;transform:none}
+
+    /* FOOTER */
+    .footer{margin-top:3rem;padding:2rem 0;border-top:1px solid var(--border);background:rgba(0,0,0,.25)}
+
+    /* RESPONSIVE */
+    @media (max-width:980px){
+      .hero-grid,.contact{grid-template-columns:1fr}
+      .three,.projects,.price-grid{grid-template-columns:1fr}
+      .nav-links{display:none}
+      .hamburger{display:inline-flex}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><span class="sun"></span> Solaria</div>
+      <nav class="nav-links" id="nav-links">
+        <a href="#features">Features</a>
+        <a href="#projects">Projects</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="btn">Contact</a>
+        <a href="#quote" class="btn primary">Get a Quote</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow reveal">Solar • Storage • EV Charging</div>
+        <h1 class="display reveal">Clean energy that pays for itself.</h1>
+        <p class="lead reveal">We design and install high‑efficiency solar, battery, and EV systems for homes and businesses. Lower bills, higher resilience, greener planet.</p>
+        <div class="reveal" style="margin-top:1rem;display:flex;gap:.8rem;flex-wrap:wrap">
+          <a class="btn primary" href="#pricing">See plans</a>
+          <a class="btn" href="#projects">View projects</a>
+        </div>
+      </div>
+      <div class="hero-card reveal">
+        <div class="kpis">
+          <div class="kpi"><span>Avg. bill cut</span><strong>‑62%</strong></div>
+          <div class="kpi"><span>Install time</span><strong>3–6 wks</strong></div>
+          <div class="kpi"><span>Warranty</span><strong>25 yrs</strong></div>
+        </div>
+        <div class="orbit"><div class="ring"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="section container">
+    <div class="reveal" style="text-align:center;margin-bottom:1rem">
+      <h2>Why Solaria</h2>
+      <p class="muted">Performance first, with end‑to‑end support.</p>
+    </div>
+    <div class="grid three">
+      <article class="card reveal">
+        <h3>High‑efficiency panels</h3>
+        <p class="muted">Tier‑1 modules with top energy density and coastal‑grade durability.</p>
+      </article>
+      <article class="card reveal">
+        <h3>Smart storage</h3>
+        <p class="muted">Battery systems that shift loads, avoid peak rates, and keep lights on.</p>
+      </article>
+      <article class="card reveal">
+        <h3>EV charging</h3>
+        <p class="muted">Fast Level‑2 chargers with app control and dynamic load management.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section container">
+    <div class="reveal" style="text-align:center;margin-bottom:1rem"><h2>Recent projects</h2></div>
+    <div class="projects">
+      <figure class="tile reveal"><figcaption class="info"><strong>Villa rooftop • Jumeirah</strong><span>12.6 kW</span></figcaption></figure>
+      <figure class="tile reveal"><figcaption class="info"><strong>Warehouse • Al Quoz</strong><span>180 kW</span></figcaption></figure>
+      <figure class="tile reveal"><figcaption class="info"><strong>Apartment tower • Marina</strong><span>Common areas</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="section container">
+    <div class="reveal" style="text-align:center;margin-bottom:1rem"><h2>Simple plans</h2><p class="muted">All plans include site survey, design, permits, install, and monitoring.</p></div>
+    <div class="price-grid">
+      <div class="price reveal">
+        <span class="tag">Home</span>
+        <h3>Starter</h3>
+        <div class="amount">AED 199/mo</div>
+        <ul class="ticks"><li>Up to 6 kW</li><li>Monitoring app</li><li>10‑yr inverter</li></ul>
+        <div style="margin-top:.8rem"><a class="btn" href="#quote">Choose Starter</a></div>
+      </div>
+      <div class="price reveal">
+        <span class="tag">Home / SME</span>
+        <h3>Plus</h3>
+        <div class="amount">AED 399/mo</div>
+        <ul class="ticks"><li>Up to 12 kW</li><li>Battery ready</li><li>Priority support</li></ul>
+        <div style="margin-top:.8rem"><a class="btn primary" href="#quote">Choose Plus</a></div>
+      </div>
+      <div class="price reveal">
+        <span class="tag">Commercial</span>
+        <h3>Enterprise</h3>
+        <div class="amount">Custom</div>
+        <ul class="ticks"><li>Rooftop/ground</li><li>EV fleet charging</li><li>Dedicated PM</li></ul>
+        <div style="margin-top:.8rem"><a class="btn" href="#quote">Talk to Sales</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section container">
+    <div class="reveal" style="text-align:center;margin-bottom:1rem"><h2>FAQ</h2></div>
+    <details class="reveal"><summary>How long does install take?</summary><p class="muted">Most homes are 3–6 weeks end‑to‑end including permits. Commercial timelines vary with utility approvals.</p></details>
+    <details class="reveal"><summary>Do you handle maintenance?</summary><p class="muted">Yes. We include monitoring and offer preventive cleaning/inspection packages.</p></details>
+    <details class="reveal"><summary>What about financing?</summary><p class="muted">We partner with banks for low‑rate plans; power‑purchase agreements available for businesses.</p></details>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section container">
+    <div class="reveal" style="text-align:center;margin-bottom:1rem"><h2>Contact</h2><p class="muted">Tell us about your site — we’ll prepare a quick estimate.</p></div>
+    <div class="contact">
+      <form id="contact-form" class="hero-card reveal" novalidate>
+        <div class="field"><label class="small" for="name">Name</label><input id="name" required placeholder="Your full name"></div>
+        <div class="field"><label class="small" for="email">Email</label><input id="email" type="email" required placeholder="you@example.com"></div>
+        <div class="field"><label class="small" for="msg">Message</label><textarea id="msg" required placeholder="Roof type, monthly bill, EV plans…"></textarea></div>
+        <div class="consent"><input id="agree" type="checkbox"><label for="agree">I agree to the privacy policy.</label></div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem">
+          <button type="submit" id="send" class="btn primary" disabled>Send message</button>
+          <a id="mailto" class="btn" href="mailto:hello@solaria.energy">Email us instead</a>
+        </div>
+        <p id="toast" class="muted" style="margin:.6rem 0 0;display:none">✅ Sent — we’ll get back soon.</p>
+      </form>
+      <aside class="hero-card reveal">
+        <h3>Solaria HQ</h3>
+        <p class="muted">Dubai, UAE</p>
+        <div style="height:200px;border-radius:12px;overflow:hidden;margin-top:.6rem;border:1px solid var(--border)">
+          <iframe title="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=55.2708%2C25.2048%2C55.3008%2C25.2348&layer=mapnik" style="border:0;width:100%;height:100%"></iframe>
+        </div>
+        <div style="display:flex;gap:.6rem;margin-top:.8rem;flex-wrap:wrap">
+          <a class="btn" href="tel:+971555123456">Call</a>
+          <a class="btn" href="https://wa.me/1555123456" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container" style="display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div><div class="brand"><span class="sun"></span> Solaria</div><p class="muted">© 2025 Solaria Energy. All rights reserved.</p></div>
+      <div><strong>Company</strong><a class="muted" href="#features">Features</a><br><a class="muted" href="#projects">Projects</a></div>
+      <div><strong>Support</strong><a class="muted" href="#faq">FAQ</a><br><a class="muted" href="#contact">Contact</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav
+    const burger=document.getElementById('hamburger');
+    const links=document.getElementById('nav-links');
+    if(burger){burger.addEventListener('click',()=>{links.style.display=links.style.display==='flex'?'': 'flex';});}
+
+    // Reveal on scroll
+    const io=new IntersectionObserver((entries)=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:0.14});
+    document.querySelectorAll('.reveal, .card, .tile, .price').forEach(el=>io.observe(el));
+
+    // Consent gating
+    const agree=document.getElementById('agree');
+    const send=document.getElementById('send');
+    const mail=document.getElementById('mailto');
+    const toast=document.getElementById('toast');
+    function sync(){const ok=!!(agree && agree.checked); if(send){send.disabled=!ok;} if(mail){ if(ok){mail.href=mail.dataset.href||mail.href; mail.removeAttribute('aria-disabled');} else { if(!mail.dataset.href) mail.dataset.href=mail.href; mail.removeAttribute('href'); mail.setAttribute('aria-disabled','true'); } }}
+    if(agree) agree.addEventListener('change',sync); sync();
+
+    // Submit (demo only)
+    const form=document.getElementById('contact-form');
+    if(form){form.addEventListener('submit',(e)=>{e.preventDefault(); if(!agree || !agree.checked || !form.reportValidity()) return; send.textContent='Sending…'; setTimeout(()=>{send.textContent='Send message'; toast.style.display='block'; form.reset(); sync(); setTimeout(()=>toast.style.display='none',2500);},900);});}
+  </script>
+</body>
+</html>
