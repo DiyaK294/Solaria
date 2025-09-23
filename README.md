@@ -35,7 +35,7 @@ To run Solaria locally:
 
 ```bash
 # Clone repo
-git clone https://github.com/yourusername/solaria.git
+git clone https://github.com/DiyaK294/Solaria.git
 
 # Enter project folder
 cd solaria
